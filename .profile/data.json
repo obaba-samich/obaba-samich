@@ -1,6 +1,6 @@
 {
- "key": "bdbd4b0c",
- "stars": 1,
+ "key": "edc37b87",
+ "stars": 2,
  "contributions": 576,
  "repos": 11,
  "followers": 2,
@@ -35,43 +35,6 @@
   ]
  ],
  "days": [
-  [
-   {
-    "c": 1,
-    "day": 8,
-    "today": false
-   },
-   {
-    "c": 5,
-    "day": 9,
-    "today": false
-   },
-   {
-    "c": 1,
-    "day": 10,
-    "today": false
-   },
-   {
-    "c": 22,
-    "day": 11,
-    "today": false
-   },
-   {
-    "c": 53,
-    "day": 12,
-    "today": false
-   },
-   {
-    "c": 49,
-    "day": 13,
-    "today": false
-   },
-   {
-    "c": 31,
-    "day": 14,
-    "today": false
-   }
-  ],
   [
    {
     "c": 0,
@@ -143,12 +106,25 @@
    {
     "c": 0,
     "day": 28,
-    "today": true
+    "today": false
    }
+  ],
+  [
+   {
+    "c": 0,
+    "day": 29,
+    "today": true
+   },
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
   ]
  ],
  "streak": {
-  "current": 5,
+  "current": 0,
   "longest": 8
  },
  "pins": [
@@ -157,7 +133,7 @@
    "url": "https://github.com/obaba-samich/coordclipper",
    "text": "/tp without OP. Meteor Client addon",
    "fork": false,
-   "stars": 1,
+   "stars": 2,
    "language": "Java",
    "topics": []
   },
@@ -222,7 +198,7 @@
    "url": "https://github.com/obaba-samich/coordclipper",
    "text": "/tp without OP. Meteor Client addon",
    "fork": false,
-   "stars": 1,
+   "stars": 2,
    "language": "Java",
    "topics": []
   },
