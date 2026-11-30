@@ -1,5 +1,5 @@
 {
- "key": "edc37b87",
+ "key": "8694811d",
  "stars": 2,
  "contributions": 576,
  "repos": 11,
@@ -113,9 +113,13 @@
    {
     "c": 0,
     "day": 29,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 30,
     "today": true
    },
-   null,
    null,
    null,
    null,
