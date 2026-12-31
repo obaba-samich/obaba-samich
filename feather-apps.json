@@ -1,0 +1,48 @@
+{
+  "name": "obaba's apps",
+  "identifier": "com.obaba.feather-source",
+  "subtitle": "iPhone apps by obaba",
+  "description": "Unsigned builds straight from my GitHub releases.",
+  "website": "https://github.com/obaba-samich",
+  "iconURL": "https://avatars.githubusercontent.com/u/150487080?v=4",
+  "tintColor": "7E57C2",
+  "apps": [
+    {
+      "repo": "edgework",
+      "tag": "latest",
+      "icon": "Edgework/Assets.xcassets/AppIcon.appiconset/icon.png",
+      "subtitle": "Training for hockey, track and fitness",
+      "description": "Daily workout generator with step-by-step exercise demos, food log, GPS runs and widgets.\n\nThe widgets need the app extension and App Group kept when signing. The app works without them.",
+      "tintColor": "7DD3FC",
+      "category": "lifestyle",
+      "screenshots": ["today", "exercise", "how-to", "track", "library", "fuel"]
+    },
+    {
+      "repo": "lockdown",
+      "tag": "latest",
+      "icon": "Lockdown/Assets.xcassets/AppIcon.appiconset/icon-light.png",
+      "subtitle": "Pick a time, press Lock, no going back",
+      "description": "Blocks every app except the ones you allow until the timer runs out. There is no cancel button.\n\nSign it with a certificate that has the Family Controls entitlement for com.obaba.lockdown and com.obaba.lockdown.monitor, or the Screen Time request fails.",
+      "tintColor": "3A8DDE",
+      "category": "utilities"
+    },
+    {
+      "repo": "clipdeck",
+      "tag": "ios-latest",
+      "icon": "ios/Clipdeck/Assets.xcassets/AppIcon.appiconset/icon.png",
+      "subtitle": "Your PC game clips on your phone",
+      "description": "Watch and save clips from Clipdeck on your Linux PC. Turn on Settings > Phone in Clipdeck on the PC, then scan the QR code.",
+      "tintColor": "FF5A3C",
+      "category": "photo-video"
+    },
+    {
+      "repo": "calc-vault",
+      "tag": "latest",
+      "icon": "Sources/Assets.xcassets/AppIcon.appiconset/icon-light.png",
+      "subtitle": "Calculator, scientific in landscape",
+      "description": "iPhone calculator. Turn the phone sideways for scientific functions. More on the GitHub page.\n\nTo update, install over the old version. Deleting the app deletes its data.",
+      "tintColor": "FF9F0A",
+      "category": "utilities"
+    }
+  ]
+}

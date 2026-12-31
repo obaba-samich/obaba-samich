@@ -1,0 +1,127 @@
+{
+  "name": "obaba's apps",
+  "identifier": "com.obaba.feather-source",
+  "subtitle": "iPhone apps by obaba",
+  "description": "Unsigned builds straight from my GitHub releases.",
+  "website": "https://github.com/obaba-samich",
+  "iconURL": "https://avatars.githubusercontent.com/u/150487080?v=4",
+  "tintColor": "7E57C2",
+  "apps": [
+    {
+      "name": "Edgework",
+      "bundleIdentifier": "com.obaba.edgework",
+      "developerName": "obaba",
+      "subtitle": "Training for hockey, track and fitness",
+      "localizedDescription": "Daily workout generator with step-by-step exercise demos, food log, GPS runs and widgets.\n\nThe widgets need the app extension and App Group kept when signing. The app works without them.",
+      "iconURL": "https://raw.githubusercontent.com/obaba-samich/edgework/HEAD/Edgework/Assets.xcassets/AppIcon.appiconset/icon.png",
+      "tintColor": "7DD3FC",
+      "category": "lifestyle",
+      "screenshotURLs": [
+        "https://raw.githubusercontent.com/obaba-samich/edgework/HEAD/docs/screenshots/today.png",
+        "https://raw.githubusercontent.com/obaba-samich/edgework/HEAD/docs/screenshots/exercise.png",
+        "https://raw.githubusercontent.com/obaba-samich/edgework/HEAD/docs/screenshots/how-to.png",
+        "https://raw.githubusercontent.com/obaba-samich/edgework/HEAD/docs/screenshots/track.png",
+        "https://raw.githubusercontent.com/obaba-samich/edgework/HEAD/docs/screenshots/library.png",
+        "https://raw.githubusercontent.com/obaba-samich/edgework/HEAD/docs/screenshots/fuel.png"
+      ],
+      "versions": [
+        {
+          "version": "1.0.56",
+          "buildVersion": "56",
+          "date": "2026-11-25T23:16:56Z",
+          "localizedDescription": "Edgework build 56",
+          "downloadURL": "https://github.com/obaba-samich/edgework/releases/download/latest/Edgework.ipa",
+          "size": 3702164,
+          "minOSVersion": "17.0"
+        }
+      ],
+      "version": "1.0.56",
+      "versionDate": "2026-11-25T23:16:56Z",
+      "versionDescription": "Edgework build 56",
+      "downloadURL": "https://github.com/obaba-samich/edgework/releases/download/latest/Edgework.ipa",
+      "size": 3702164
+    },
+    {
+      "name": "Lockdown",
+      "bundleIdentifier": "com.obaba.lockdown",
+      "developerName": "obaba",
+      "subtitle": "Pick a time, press Lock, no going back",
+      "localizedDescription": "Blocks every app except the ones you allow until the timer runs out. There is no cancel button.\n\nSign it with a certificate that has the Family Controls entitlement for com.obaba.lockdown and com.obaba.lockdown.monitor, or the Screen Time request fails.",
+      "iconURL": "https://raw.githubusercontent.com/obaba-samich/lockdown/HEAD/Lockdown/Assets.xcassets/AppIcon.appiconset/icon-light.png",
+      "tintColor": "3A8DDE",
+      "category": "utilities",
+      "screenshotURLs": [],
+      "versions": [
+        {
+          "version": "1.0.4",
+          "buildVersion": "4",
+          "date": "2026-12-19T03:23:44Z",
+          "localizedDescription": "Lockdown build 4",
+          "downloadURL": "https://github.com/obaba-samich/lockdown/releases/download/latest/Lockdown.ipa",
+          "size": 219074,
+          "minOSVersion": "17.0"
+        }
+      ],
+      "version": "1.0.4",
+      "versionDate": "2026-12-19T03:23:44Z",
+      "versionDescription": "Lockdown build 4",
+      "downloadURL": "https://github.com/obaba-samich/lockdown/releases/download/latest/Lockdown.ipa",
+      "size": 219074
+    },
+    {
+      "name": "Clipdeck",
+      "bundleIdentifier": "com.pizza.clipdeck",
+      "developerName": "obaba",
+      "subtitle": "Your PC game clips on your phone",
+      "localizedDescription": "Watch and save clips from Clipdeck on your Linux PC. Turn on Settings > Phone in Clipdeck on the PC, then scan the QR code.",
+      "iconURL": "https://raw.githubusercontent.com/obaba-samich/clipdeck/HEAD/ios/Clipdeck/Assets.xcassets/AppIcon.appiconset/icon.png",
+      "tintColor": "FF5A3C",
+      "category": "photo-video",
+      "screenshotURLs": [],
+      "versions": [
+        {
+          "version": "1.0.2",
+          "buildVersion": "2",
+          "date": "2026-11-19T01:33:48Z",
+          "localizedDescription": "Clipdeck iPhone build 2",
+          "downloadURL": "https://github.com/obaba-samich/clipdeck/releases/download/ios-latest/Clipdeck.ipa",
+          "size": 183576,
+          "minOSVersion": "17.0"
+        }
+      ],
+      "version": "1.0.2",
+      "versionDate": "2026-11-19T01:33:48Z",
+      "versionDescription": "Clipdeck iPhone build 2",
+      "downloadURL": "https://github.com/obaba-samich/clipdeck/releases/download/ios-latest/Clipdeck.ipa",
+      "size": 183576
+    },
+    {
+      "name": "Calculator",
+      "bundleIdentifier": "com.obaba.calculator",
+      "developerName": "obaba",
+      "subtitle": "Calculator, scientific in landscape",
+      "localizedDescription": "iPhone calculator. Turn the phone sideways for scientific functions. More on the GitHub page.\n\nTo update, install over the old version. Deleting the app deletes its data.",
+      "iconURL": "https://raw.githubusercontent.com/obaba-samich/calc-vault/HEAD/Sources/Assets.xcassets/AppIcon.appiconset/icon-light.png",
+      "tintColor": "FF9F0A",
+      "category": "utilities",
+      "screenshotURLs": [],
+      "versions": [
+        {
+          "version": "1.0.5",
+          "buildVersion": "5",
+          "date": "2026-12-31T22:10:09Z",
+          "localizedDescription": "Calculator build 5",
+          "downloadURL": "https://github.com/obaba-samich/calc-vault/releases/download/latest/Calculator.ipa",
+          "size": 985892,
+          "minOSVersion": "17.0"
+        }
+      ],
+      "version": "1.0.5",
+      "versionDate": "2026-12-31T22:10:09Z",
+      "versionDescription": "Calculator build 5",
+      "downloadURL": "https://github.com/obaba-samich/calc-vault/releases/download/latest/Calculator.ipa",
+      "size": 985892
+    }
+  ],
+  "news": []
+}

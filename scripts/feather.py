@@ -1,0 +1,89 @@
+"""Builds feather.json (the Feather source) from feather-apps.json and each app's GitHub release.
+
+Name, bundle id, version and minimum iOS come from the IPA itself. The apps always say
+version 1.0, so the build number is added (1.0.56): Feather only offers an update when
+the version text changes. If a release is missing (builds delete and recreate it) the
+app keeps its previous entry.
+"""
+import io
+import json
+import os
+import plistlib
+import re
+import urllib.error
+import urllib.request
+import zipfile
+
+OWNER = "obaba-samich"
+OUT = "feather.json"
+
+
+def get(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "feather-source"})
+    token = os.environ.get("GH_TOKEN")
+    if token and url.startswith("https://api.github.com/"):
+        req.add_header("Authorization", f"Bearer {token}")
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return r.read()
+
+
+def info_plist(ipa):
+    with zipfile.ZipFile(io.BytesIO(ipa)) as z:
+        name = next(n for n in z.namelist() if re.fullmatch(r"Payload/[^/]+\.app/Info\.plist", n))
+        return plistlib.loads(z.read(name))
+
+
+def build(app, old):
+    repo = f"{OWNER}/{app['repo']}"
+    raw = f"https://raw.githubusercontent.com/{repo}/HEAD/"
+    try:
+        release = json.loads(get(f"https://api.github.com/repos/{repo}/releases/tags/{app['tag']}"))
+        asset = next(a for a in release["assets"] if a["name"].endswith(".ipa") and a["state"] == "uploaded")
+        info = info_plist(get(asset["browser_download_url"]))
+    except (urllib.error.HTTPError, StopIteration) as e:
+        if isinstance(e, urllib.error.HTTPError) and e.code != 404:
+            raise
+        if not old:
+            raise SystemExit(f"{repo}: no IPA on release {app['tag']}")
+        print(f"{repo}: no IPA right now, keeping the old entry")
+        return old
+
+    version = f"{info['CFBundleShortVersionString']}.{info['CFBundleVersion']}"
+    latest = {
+        "version": version,
+        "buildVersion": info["CFBundleVersion"],
+        "date": asset["updated_at"],
+        "localizedDescription": release["name"],
+        "downloadURL": asset["browser_download_url"],
+        "size": asset["size"],
+        "minOSVersion": info["MinimumOSVersion"],
+    }
+    print(f"{repo}: {version}")
+    return {
+        "name": info.get("CFBundleDisplayName") or info["CFBundleName"],
+        "bundleIdentifier": info["CFBundleIdentifier"],
+        "developerName": "obaba",
+        "subtitle": app["subtitle"],
+        "localizedDescription": app["description"],
+        "iconURL": raw + app["icon"],
+        "tintColor": app["tintColor"],
+        "category": app["category"],
+        "screenshotURLs": [f"{raw}docs/screenshots/{s}.png" for s in app.get("screenshots", [])],
+        "versions": [latest],
+        "version": version,
+        "versionDate": latest["date"],
+        "versionDescription": latest["localizedDescription"],
+        "downloadURL": latest["downloadURL"],
+        "size": latest["size"],
+    }
+
+
+config = json.load(open("feather-apps.json", encoding="utf-8"))
+previous = {}
+if os.path.exists(OUT):
+    for entry in json.load(open(OUT, encoding="utf-8"))["apps"]:
+        previous[entry["downloadURL"].split("/")[4]] = entry
+source = {**config, "apps": [build(a, previous.get(a["repo"])) for a in config["apps"]], "news": []}
+with open(OUT, "w", encoding="utf-8") as f:
+    json.dump(source, f, indent=2, ensure_ascii=False)
+    f.write("\n")
