@@ -2,7 +2,7 @@ name: Feather source
 
 on:
   schedule:
-    - cron: "47 */2 * * *"
+    - cron: "3-59/10 * * * *"
   workflow_dispatch:
   push:
     paths:

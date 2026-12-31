@@ -3,7 +3,7 @@
 Name, bundle id, version and minimum iOS come from the IPA itself. The apps always say
 version 1.0, so the build number is added (1.0.56): Feather only offers an update when
 the version text changes. If a release is missing (builds delete and recreate it) the
-app keeps its previous entry.
+app keeps its previous entry. The IPA is only downloaded when the release changed.
 """
 import io
 import json
@@ -39,7 +39,14 @@ def build(app, old):
     try:
         release = json.loads(get(f"https://api.github.com/repos/{repo}/releases/tags/{app['tag']}"))
         asset = next(a for a in release["assets"] if a["name"].endswith(".ipa") and a["state"] == "uploaded")
-        info = info_plist(get(asset["browser_download_url"]))
+        if old and old["versionDate"] == asset["updated_at"] and old["size"] == asset["size"]:
+            version, build_number, min_ios = old["version"], old["versions"][0]["buildVersion"], old["versions"][0]["minOSVersion"]
+            name, bundle_id = old["name"], old["bundleIdentifier"]
+        else:
+            info = info_plist(get(asset["browser_download_url"]))
+            build_number, min_ios = info["CFBundleVersion"], info["MinimumOSVersion"]
+            version = f"{info['CFBundleShortVersionString']}.{build_number}"
+            name, bundle_id = info.get("CFBundleDisplayName") or info["CFBundleName"], info["CFBundleIdentifier"]
     except (urllib.error.HTTPError, StopIteration) as e:
         if isinstance(e, urllib.error.HTTPError) and e.code != 404:
             raise
@@ -48,20 +55,19 @@ def build(app, old):
         print(f"{repo}: no IPA right now, keeping the old entry")
         return old
 
-    version = f"{info['CFBundleShortVersionString']}.{info['CFBundleVersion']}"
     latest = {
         "version": version,
-        "buildVersion": info["CFBundleVersion"],
+        "buildVersion": build_number,
         "date": asset["updated_at"],
         "localizedDescription": release["name"],
         "downloadURL": asset["browser_download_url"],
         "size": asset["size"],
-        "minOSVersion": info["MinimumOSVersion"],
+        "minOSVersion": min_ios,
     }
     print(f"{repo}: {version}")
     return {
-        "name": info.get("CFBundleDisplayName") or info["CFBundleName"],
-        "bundleIdentifier": info["CFBundleIdentifier"],
+        "name": name,
+        "bundleIdentifier": bundle_id,
         "developerName": "obaba",
         "subtitle": app["subtitle"],
         "localizedDescription": app["description"],
