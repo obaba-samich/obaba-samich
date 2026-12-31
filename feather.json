@@ -107,20 +107,20 @@
       "screenshotURLs": [],
       "versions": [
         {
-          "version": "1.0.6",
-          "buildVersion": "6",
-          "date": "2026-12-31T23:10:14Z",
-          "localizedDescription": "Calculator build 6",
+          "version": "1.0.8",
+          "buildVersion": "8",
+          "date": "2026-12-31T23:32:26Z",
+          "localizedDescription": "Calculator build 8",
           "downloadURL": "https://github.com/obaba-samich/calc-vault/releases/download/latest/Calculator.ipa",
-          "size": 1028525,
+          "size": 1030521,
           "minOSVersion": "17.0"
         }
       ],
-      "version": "1.0.6",
-      "versionDate": "2026-12-31T23:10:14Z",
-      "versionDescription": "Calculator build 6",
+      "version": "1.0.8",
+      "versionDate": "2026-12-31T23:32:26Z",
+      "versionDescription": "Calculator build 8",
       "downloadURL": "https://github.com/obaba-samich/calc-vault/releases/download/latest/Calculator.ipa",
-      "size": 1028525
+      "size": 1030521
     }
   ],
   "news": []
