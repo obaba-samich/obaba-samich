@@ -1,4 +1,4 @@
-"""Builds feather.json (the Feather source) from feather-apps.json and each app's GitHub release.
+"""Builds feather.json (the Feather source) from scripts/feather-config.json and each app's GitHub release.
 
 Name, bundle id, version and minimum iOS come from the IPA itself. The apps always say
 version 1.0, so the build number is added (1.0.56): Feather only offers an update when
@@ -78,7 +78,7 @@ def build(app, old):
     }
 
 
-config = json.load(open("feather-apps.json", encoding="utf-8"))
+config = json.load(open("scripts/feather-config.json", encoding="utf-8"))
 previous = {}
 if os.path.exists(OUT):
     for entry in json.load(open(OUT, encoding="utf-8"))["apps"]:

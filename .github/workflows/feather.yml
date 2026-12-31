@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - feather-apps.json
+      - scripts/feather-config.json
       - scripts/feather.py
       - .github/workflows/feather.yml
 
