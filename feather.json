@@ -107,7 +107,7 @@
       "screenshotURLs": [],
       "versions": [
         {
-          "version": "1.0.9.9",
+          "version": "1.0.9",
           "buildVersion": "9",
           "date": "2026-12-31T23:46:01Z",
           "localizedDescription": "Calculator build 9",
@@ -116,7 +116,7 @@
           "minOSVersion": "17.0"
         }
       ],
-      "version": "1.0.9.9",
+      "version": "1.0.9",
       "versionDate": "2026-12-31T23:46:01Z",
       "versionDescription": "Calculator build 9",
       "downloadURL": "https://github.com/obaba-samich/calc-vault/releases/download/latest/Calculator.ipa",

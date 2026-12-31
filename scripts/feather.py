@@ -1,8 +1,8 @@
 """Builds feather.json (the Feather source) from scripts/feather-config.json and each app's GitHub release.
 
-Name, bundle id, version and minimum iOS come from the IPA itself. The apps always say
-version 1.0, so the build number is added (1.0.56): Feather only offers an update when
-the version text changes. If a release is missing (builds delete and recreate it) the
+Name, bundle id, version and minimum iOS come from the IPA itself. Feather only offers
+an update when the version text changes, so the build number is added (1.0 build 56 is
+1.0.56) unless the app's version already ends with it. If a release is missing (builds delete and recreate it) the
 app keeps its previous entry. The IPA is only downloaded when the release changed.
 """
 import io
@@ -45,7 +45,9 @@ def build(app, old):
         else:
             info = info_plist(get(asset["browser_download_url"]))
             build_number, min_ios = info["CFBundleVersion"], info["MinimumOSVersion"]
-            version = f"{info['CFBundleShortVersionString']}.{build_number}"
+            version = info["CFBundleShortVersionString"]
+            if not re.fullmatch(rf"\d+\.\d+\.{re.escape(build_number)}", version):
+                version += f".{build_number}"
             name, bundle_id = info.get("CFBundleDisplayName") or info["CFBundleName"], info["CFBundleIdentifier"]
     except (urllib.error.HTTPError, StopIteration) as e:
         if isinstance(e, urllib.error.HTTPError) and e.code != 404:
