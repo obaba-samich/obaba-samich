@@ -100,27 +100,27 @@
       "bundleIdentifier": "com.obaba.calculator",
       "developerName": "obaba",
       "subtitle": "Calculator, scientific in landscape",
-      "localizedDescription": "Unsigned IPA (com.obaba.calculator). Sign before installing.",
+      "localizedDescription": "Viewer\n• The bars and the thumbnail strip are see-through.\n• Videos and photos shrink to fit between the controls while those are showing, so you see the whole picture. Tap to hide the controls and fill the screen.\n• New viewer settings, in the ••• menu and in Settings: shrinking, see-through bars, the strip, autoplay, loop, mute, how far a double-tap skips, and slideshow speed, shuffle and repeat.\n• Videos of a minute or more continue where you left them.\n\nFolders\n• Copy a folder in Files and paste it here. It comes in as albums, subfolders included.\n• Folder in Files (off by default): adds On My iPhone › Calculator › Import. Whatever you put there is brought in the next time you open your library. While it's on, anyone looking in Files can see that folder.\n\nNew\n• Photo editor: crop, turn, mirror, adjust and filter. It saves a copy and leaves the original alone.\n• Encrypted backup of the whole library to one file, with its own password, and restoring from it.\n• Search finds words inside photos. This happens on the phone.\n• Exact copies are skipped when importing, and Albums › Duplicates finds the ones you already have.\n• Lock by shaking the phone (off by default).\n• Rename items, sort by name, and show whole pictures in the grid.\n\nFixed\n• The Files screen no longer closes by itself while you're choosing.\n\nUpdating: install it over the old version, signed the same way. Don't delete the app first, because that deletes your library.\n\nUnsigned IPA (com.obaba.calculator), iOS 17 or later. Sign it before installing.",
       "iconURL": "https://raw.githubusercontent.com/obaba-samich/calc-vault/HEAD/Sources/Assets.xcassets/AppIcon.appiconset/icon-light.png",
       "tintColor": "FF9F0A",
       "category": "utilities",
       "screenshotURLs": [],
       "versions": [
         {
-          "version": "1.0.9",
-          "buildVersion": "9",
-          "date": "2026-12-31T23:46:01Z",
-          "localizedDescription": "Calculator build 9",
+          "version": "1.1",
+          "buildVersion": "10",
+          "date": "2027-01-01T02:05:34Z",
+          "localizedDescription": "Calculator 1.1 (build 10)",
           "downloadURL": "https://github.com/obaba-samich/calc-vault/releases/download/latest/Calculator.ipa",
-          "size": 1034039,
+          "size": 1268275,
           "minOSVersion": "17.0"
         }
       ],
-      "version": "1.0.9",
-      "versionDate": "2026-12-31T23:46:01Z",
-      "versionDescription": "Calculator build 9",
+      "version": "1.1",
+      "versionDate": "2027-01-01T02:05:34Z",
+      "versionDescription": "Calculator 1.1 (build 10)",
       "downloadURL": "https://github.com/obaba-samich/calc-vault/releases/download/latest/Calculator.ipa",
-      "size": 1034039
+      "size": 1268275
     }
   ],
   "news": []
