@@ -1,13 +1,13 @@
 {
- "key": "e7aedc85",
+ "key": "1bb45887",
  "stars": 9,
- "contributions": 669,
+ "contributions": 703,
  "repos": 15,
  "followers": 3,
  "languages": [
   [
    "Swift",
-   1163610
+   1285950
   ],
   [
    "Java",
@@ -19,7 +19,7 @@
   ],
   [
    "Python",
-   361979
+   366024
   ],
   [
    "CSS",
@@ -131,11 +131,15 @@
     "today": false
    },
    {
-    "c": 14,
+    "c": 48,
     "day": 31,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 1,
     "today": true
    },
-   null,
    null
   ]
  ],
@@ -287,7 +291,7 @@
    "text": "my readme and stuff",
    "fork": false,
    "stars": 1,
-   "language": "JavaScript",
+   "language": "Python",
    "topics": []
   },
   {
