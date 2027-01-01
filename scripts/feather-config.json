@@ -40,7 +40,6 @@
       "tag": "latest",
       "icon": "Sources/Assets.xcassets/AppIcon.appiconset/icon-light.png",
       "subtitle": "Calculator, scientific in landscape",
-      "description": "iPhone calculator. Turn the phone sideways for scientific functions. More on the GitHub page.\n\nTo update, install over the old version. Deleting the app deletes its data.",
       "tintColor": "FF9F0A",
       "category": "utilities"
     }

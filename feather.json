@@ -100,7 +100,7 @@
       "bundleIdentifier": "com.obaba.calculator",
       "developerName": "obaba",
       "subtitle": "Calculator, scientific in landscape",
-      "localizedDescription": "iPhone calculator. Turn the phone sideways for scientific functions. More on the GitHub page.\n\nTo update, install over the old version. Deleting the app deletes its data.",
+      "localizedDescription": "Unsigned IPA (com.obaba.calculator). Sign before installing.",
       "iconURL": "https://raw.githubusercontent.com/obaba-samich/calc-vault/HEAD/Sources/Assets.xcassets/AppIcon.appiconset/icon-light.png",
       "tintColor": "FF9F0A",
       "category": "utilities",

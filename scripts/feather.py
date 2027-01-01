@@ -1,8 +1,8 @@
 """Builds feather.json (the Feather source) from scripts/feather-config.json and each app's GitHub release.
 
 Name, bundle id, version and minimum iOS come from the IPA itself. Feather only offers
-an update when the version text changes, so the build number is added (1.0 build 56 is
-1.0.56) unless the app's version already ends with it. If a release is missing (builds delete and recreate it) the
+an update when the version text changes, so apps that always say 1.0 get their build
+number added (1.0.56). An app without a description in the config shows its release notes. If a release is missing (builds delete and recreate it) the
 app keeps its previous entry. The IPA is only downloaded when the release changed.
 """
 import io
@@ -33,6 +33,14 @@ def info_plist(ipa):
         return plistlib.loads(z.read(name))
 
 
+def plain(markdown):
+    """Feather shows plain text, so drop the bold marks and rules and use real bullets."""
+    text = markdown.replace("\r", "").replace("**", "")
+    text = re.sub(r"^---$\n?", "", text, flags=re.M)
+    text = re.sub(r"^- ", "• ", text, flags=re.M)
+    return re.sub(r"\n{3,}", "\n\n", text).strip()
+
+
 def build(app, old):
     repo = f"{OWNER}/{app['repo']}"
     raw = f"https://raw.githubusercontent.com/{repo}/HEAD/"
@@ -46,7 +54,7 @@ def build(app, old):
             info = info_plist(get(asset["browser_download_url"]))
             build_number, min_ios = info["CFBundleVersion"], info["MinimumOSVersion"]
             version = info["CFBundleShortVersionString"]
-            if not re.fullmatch(rf"\d+\.\d+\.{re.escape(build_number)}", version):
+            if version == "1.0":
                 version += f".{build_number}"
             name, bundle_id = info.get("CFBundleDisplayName") or info["CFBundleName"], info["CFBundleIdentifier"]
     except (urllib.error.HTTPError, StopIteration) as e:
@@ -72,7 +80,7 @@ def build(app, old):
         "bundleIdentifier": bundle_id,
         "developerName": "obaba",
         "subtitle": app["subtitle"],
-        "localizedDescription": app["description"],
+        "localizedDescription": app.get("description") or plain(release["body"]),
         "iconURL": raw + app["icon"],
         "tintColor": app["tintColor"],
         "category": app["category"],
