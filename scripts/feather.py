@@ -2,7 +2,8 @@
 
 Name, bundle id, version and minimum iOS come from the IPA itself. Feather only offers
 an update when the version text changes, so apps that always say 1.0 get their build
-number added (1.0.56). An app without a description in the config shows its release notes. If a release is missing (builds delete and recreate it) the
+number added (1.0.56). What's New is the release notes. An app without a
+description in the config shows its README. If a release is missing (builds delete and recreate it) the
 app keeps its previous entry. The IPA is only downloaded when the release changed.
 """
 import io
@@ -34,9 +35,11 @@ def info_plist(ipa):
 
 
 def plain(markdown):
-    """Feather shows plain text, so drop the bold marks and rules and use real bullets."""
+    """Feather shows plain text, so drop the markdown marks and use real bullets."""
     text = markdown.replace("\r", "").replace("**", "")
-    text = re.sub(r"^---$\n?", "", text, flags=re.M)
+    text = re.sub(r"^(---|# .*)$\n?", "", text, flags=re.M)
+    text = re.sub(r"^#+ ", "", text, flags=re.M)
+    text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", text).replace("`", "")
     text = re.sub(r"^- ", "• ", text, flags=re.M)
     return re.sub(r"\n{3,}", "\n\n", text).strip()
 
@@ -69,7 +72,7 @@ def build(app, old):
         "version": version,
         "buildVersion": build_number,
         "date": asset["updated_at"],
-        "localizedDescription": release["name"],
+        "localizedDescription": plain(release["body"] or "") or release["name"],
         "downloadURL": asset["browser_download_url"],
         "size": asset["size"],
         "minOSVersion": min_ios,
@@ -80,7 +83,7 @@ def build(app, old):
         "bundleIdentifier": bundle_id,
         "developerName": "obaba",
         "subtitle": app["subtitle"],
-        "localizedDescription": app.get("description") or plain(release["body"]),
+        "localizedDescription": app.get("description") or plain(get(raw + "README.md").decode()),
         "iconURL": raw + app["icon"],
         "tintColor": app["tintColor"],
         "category": app["category"],

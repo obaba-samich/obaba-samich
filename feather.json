@@ -29,7 +29,7 @@
           "version": "1.0.56",
           "buildVersion": "56",
           "date": "2026-11-25T23:16:56Z",
-          "localizedDescription": "Edgework build 56",
+          "localizedDescription": "Unsigned IPA. Sideload with AltStore, Sideloadly or TrollStore.",
           "downloadURL": "https://github.com/obaba-samich/edgework/releases/download/latest/Edgework.ipa",
           "size": 3702164,
           "minOSVersion": "17.0"
@@ -37,7 +37,7 @@
       ],
       "version": "1.0.56",
       "versionDate": "2026-11-25T23:16:56Z",
-      "versionDescription": "Edgework build 56",
+      "versionDescription": "Unsigned IPA. Sideload with AltStore, Sideloadly or TrollStore.",
       "downloadURL": "https://github.com/obaba-samich/edgework/releases/download/latest/Edgework.ipa",
       "size": 3702164
     },
@@ -56,7 +56,7 @@
           "version": "1.0.4",
           "buildVersion": "4",
           "date": "2026-12-19T03:23:44Z",
-          "localizedDescription": "Lockdown build 4",
+          "localizedDescription": "Unsigned IPA. Needs to be signed with a profile that includes the Family Controls entitlement (com.apple.developer.family-controls) for both com.obaba.lockdown and com.obaba.lockdown.monitor.",
           "downloadURL": "https://github.com/obaba-samich/lockdown/releases/download/latest/Lockdown.ipa",
           "size": 219074,
           "minOSVersion": "17.0"
@@ -64,7 +64,7 @@
       ],
       "version": "1.0.4",
       "versionDate": "2026-12-19T03:23:44Z",
-      "versionDescription": "Lockdown build 4",
+      "versionDescription": "Unsigned IPA. Needs to be signed with a profile that includes the Family Controls entitlement (com.apple.developer.family-controls) for both com.obaba.lockdown and com.obaba.lockdown.monitor.",
       "downloadURL": "https://github.com/obaba-samich/lockdown/releases/download/latest/Lockdown.ipa",
       "size": 219074
     },
@@ -83,7 +83,7 @@
           "version": "1.0.2",
           "buildVersion": "2",
           "date": "2026-11-19T01:33:48Z",
-          "localizedDescription": "Clipdeck iPhone build 2",
+          "localizedDescription": "Unsigned IPA. Sideload with AltStore, SideStore, Sideloadly or LiveContainer.",
           "downloadURL": "https://github.com/obaba-samich/clipdeck/releases/download/ios-latest/Clipdeck.ipa",
           "size": 183576,
           "minOSVersion": "17.0"
@@ -91,7 +91,7 @@
       ],
       "version": "1.0.2",
       "versionDate": "2026-11-19T01:33:48Z",
-      "versionDescription": "Clipdeck iPhone build 2",
+      "versionDescription": "Unsigned IPA. Sideload with AltStore, SideStore, Sideloadly or LiveContainer.",
       "downloadURL": "https://github.com/obaba-samich/clipdeck/releases/download/ios-latest/Clipdeck.ipa",
       "size": 183576
     },
@@ -100,7 +100,7 @@
       "bundleIdentifier": "com.obaba.calculator",
       "developerName": "obaba",
       "subtitle": "Calculator, scientific in landscape",
-      "localizedDescription": "Viewer\n• The bars and the thumbnail strip are see-through.\n• Videos and photos shrink to fit between the controls while those are showing, so you see the whole picture. Tap to hide the controls and fill the screen.\n• New viewer settings, in the ••• menu and in Settings: shrinking, see-through bars, the strip, autoplay, loop, mute, how far a double-tap skips, and slideshow speed, shuffle and repeat.\n• Videos of a minute or more continue where you left them.\n\nFolders\n• Copy a folder in Files and paste it here. It comes in as albums, subfolders included.\n• Folder in Files (off by default): adds On My iPhone › Calculator › Import. Whatever you put there is brought in the next time you open your library. While it's on, anyone looking in Files can see that folder.\n\nNew\n• Photo editor: crop, turn, mirror, adjust and filter. It saves a copy and leaves the original alone.\n• Encrypted backup of the whole library to one file, with its own password, and restoring from it.\n• Search finds words inside photos. This happens on the phone.\n• Exact copies are skipped when importing, and Albums › Duplicates finds the ones you already have.\n• Lock by shaking the phone (off by default).\n• Rename items, sort by name, and show whole pictures in the grid.\n\nFixed\n• The Files screen no longer closes by itself while you're choosing.\n\nUpdating: install it over the old version, signed the same way. Don't delete the app first, because that deletes your library.\n\nUnsigned IPA (com.obaba.calculator), iOS 17 or later. Sign it before installing.",
+      "localizedDescription": "An iPhone calculator that hides a photo and video gallery. It works as a normal calculator (scientific when you turn the phone sideways) until you type your code.\n\nWhat it does\n• Calculator: operator precedence, repeat equals, percent, brackets, memory and scientific functions.\n• Your code: 4, 6 or 8 digits, chosen on first launch. Type it on the calculator to open the gallery. Optional Face ID by holding =.\n• Gallery: month sections, pinch to resize, drag to select, search (names, captions, dates, and words in photos), filters, albums, a duplicate finder, favorites, captions, 30-day Recently Deleted.\n• Viewer: swipe between items, pinch or double-tap to zoom, see-through filmstrip, pull down to close, swipe up for info, slideshow. Pictures and videos shrink to fit between the controls while those are showing. All of it can be changed in the viewer's settings.\n• Editor: crop, turn, mirror, adjust and filter photos. Saves a copy, the original stays.\n• Videos: start by themselves, loop, scrub, 0.25× to 2× speed, double-tap the sides to skip, hold for 2×, save a frame. Long ones continue where you left them.\n• Live Photos and GIFs play too.\n• Importing: from Photos (originals, with an offer to remove them there afterwards), camera, Files or the clipboard. Whole folders from Files, or zips of them, become albums, one per folder, subfolders included. Exact copies are skipped. (iOS only allows picking folders directly when the app is signed under its own bundle ID. Otherwise copy the folder in Files and paste it in the app, zip it, or turn on Folder in Files in the settings and put it in there.)\n• Backup: the whole library in one encrypted file with its own password, which can be restored into any copy of the app.\n• Hiding: locks when you leave, shows a calculator in the app switcher, can lock when placed face down or shaken, and can have a decoy library with its own code.\n\nHow it's stored\nEach library has a random 256-bit key. The key is wrapped with one derived from your code (PBKDF2-SHA256) and kept in the iOS keychain. Photos, videos, thumbnails and the index are encrypted with AES-GCM in 1 MB blocks. Videos are decrypted in memory while they play. A decrypted copy only exists for a moment while importing, sharing or saving back to Photos.\n\nThings to know:\n• There is no reset. Without the code (or Face ID, if turned on), the library can't be opened.\n• Deleting the app deletes the library, so keep a backup.\n• Folder in Files is off by default, because it makes a visible folder (On My iPhone › Calculator). The library itself is never stored there.\n• A short numeric code relies on the iPhone's keychain for protection. It keeps out people holding your phone, not a forensic lab with your unlocked device.\n• This hasn't had an outside security audit.\n\nBuilding\nNo Mac needed. The Build IPA workflow builds an unsigned IPA on GitHub Actions and puts it on the latest release; Tests runs unit and simulator tests. The project is generated from project.yml with XcodeGen. Sign the IPA yourself before installing it (com.obaba.calculator, no special entitlements). Needs iOS 17 or later.\n\nDisclosure\nWritten with help from an AI assistant (Claude).\n\nLicense\nMIT",
       "iconURL": "https://raw.githubusercontent.com/obaba-samich/calc-vault/HEAD/Sources/Assets.xcassets/AppIcon.appiconset/icon-light.png",
       "tintColor": "FF9F0A",
       "category": "utilities",
@@ -110,7 +110,7 @@
           "version": "1.1",
           "buildVersion": "10",
           "date": "2027-01-01T02:05:34Z",
-          "localizedDescription": "Calculator 1.1 (build 10)",
+          "localizedDescription": "Viewer\n• The bars and the thumbnail strip are see-through.\n• Videos and photos shrink to fit between the controls while those are showing, so you see the whole picture. Tap to hide the controls and fill the screen.\n• New viewer settings, in the ••• menu and in Settings: shrinking, see-through bars, the strip, autoplay, loop, mute, how far a double-tap skips, and slideshow speed, shuffle and repeat.\n• Videos of a minute or more continue where you left them.\n\nFolders\n• Copy a folder in Files and paste it here. It comes in as albums, subfolders included.\n• Folder in Files (off by default): adds On My iPhone › Calculator › Import. Whatever you put there is brought in the next time you open your library. While it's on, anyone looking in Files can see that folder.\n\nNew\n• Photo editor: crop, turn, mirror, adjust and filter. It saves a copy and leaves the original alone.\n• Encrypted backup of the whole library to one file, with its own password, and restoring from it.\n• Search finds words inside photos. This happens on the phone.\n• Exact copies are skipped when importing, and Albums › Duplicates finds the ones you already have.\n• Lock by shaking the phone (off by default).\n• Rename items, sort by name, and show whole pictures in the grid.\n\nFixed\n• The Files screen no longer closes by itself while you're choosing.\n\nUpdating: install it over the old version, signed the same way. Don't delete the app first, because that deletes your library.\n\nUnsigned IPA (com.obaba.calculator), iOS 17 or later. Sign it before installing.",
           "downloadURL": "https://github.com/obaba-samich/calc-vault/releases/download/latest/Calculator.ipa",
           "size": 1268275,
           "minOSVersion": "17.0"
@@ -118,7 +118,7 @@
       ],
       "version": "1.1",
       "versionDate": "2027-01-01T02:05:34Z",
-      "versionDescription": "Calculator 1.1 (build 10)",
+      "versionDescription": "Viewer\n• The bars and the thumbnail strip are see-through.\n• Videos and photos shrink to fit between the controls while those are showing, so you see the whole picture. Tap to hide the controls and fill the screen.\n• New viewer settings, in the ••• menu and in Settings: shrinking, see-through bars, the strip, autoplay, loop, mute, how far a double-tap skips, and slideshow speed, shuffle and repeat.\n• Videos of a minute or more continue where you left them.\n\nFolders\n• Copy a folder in Files and paste it here. It comes in as albums, subfolders included.\n• Folder in Files (off by default): adds On My iPhone › Calculator › Import. Whatever you put there is brought in the next time you open your library. While it's on, anyone looking in Files can see that folder.\n\nNew\n• Photo editor: crop, turn, mirror, adjust and filter. It saves a copy and leaves the original alone.\n• Encrypted backup of the whole library to one file, with its own password, and restoring from it.\n• Search finds words inside photos. This happens on the phone.\n• Exact copies are skipped when importing, and Albums › Duplicates finds the ones you already have.\n• Lock by shaking the phone (off by default).\n• Rename items, sort by name, and show whole pictures in the grid.\n\nFixed\n• The Files screen no longer closes by itself while you're choosing.\n\nUpdating: install it over the old version, signed the same way. Don't delete the app first, because that deletes your library.\n\nUnsigned IPA (com.obaba.calculator), iOS 17 or later. Sign it before installing.",
       "downloadURL": "https://github.com/obaba-samich/calc-vault/releases/download/latest/Calculator.ipa",
       "size": 1268275
     }
