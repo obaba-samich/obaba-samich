@@ -107,20 +107,20 @@
       "screenshotURLs": [],
       "versions": [
         {
-          "version": "1.2",
-          "buildVersion": "11",
-          "date": "2027-01-01T03:31:27Z",
-          "localizedDescription": "• iOS asks for everything at the start: Photos, camera, microphone and Face ID. If you're updating, it asks the first time you open your library.\n• Settings › Permissions shows what's on and links to iOS Settings.\n• Face ID settings: which key to hold (=, 0 or AC), how long to hold it (0.3 to 5 seconds), and whether it only works while the calculator shows 0.\n\nUpdating: install it over the old version, signed the same way. Don't delete the app first, because that deletes your library.\n\nUnsigned IPA (com.obaba.calculator), iOS 17 or later. Sign it before installing.",
+          "version": "1.2.1",
+          "buildVersion": "12",
+          "date": "2027-01-01T04:03:38Z",
+          "localizedDescription": "• Fixed: a video's sound kept playing after swiping to the next item.\n\nUpdating: install it over the old version, signed the same way. Don't delete the app first, because that deletes your library.\n\nUnsigned IPA (com.obaba.calculator), iOS 17 or later. Sign it before installing.",
           "downloadURL": "https://github.com/obaba-samich/calc-vault/releases/download/latest/Calculator.ipa",
-          "size": 1309711,
+          "size": 1309220,
           "minOSVersion": "17.0"
         }
       ],
-      "version": "1.2",
-      "versionDate": "2027-01-01T03:31:27Z",
-      "versionDescription": "• iOS asks for everything at the start: Photos, camera, microphone and Face ID. If you're updating, it asks the first time you open your library.\n• Settings › Permissions shows what's on and links to iOS Settings.\n• Face ID settings: which key to hold (=, 0 or AC), how long to hold it (0.3 to 5 seconds), and whether it only works while the calculator shows 0.\n\nUpdating: install it over the old version, signed the same way. Don't delete the app first, because that deletes your library.\n\nUnsigned IPA (com.obaba.calculator), iOS 17 or later. Sign it before installing.",
+      "version": "1.2.1",
+      "versionDate": "2027-01-01T04:03:38Z",
+      "versionDescription": "• Fixed: a video's sound kept playing after swiping to the next item.\n\nUpdating: install it over the old version, signed the same way. Don't delete the app first, because that deletes your library.\n\nUnsigned IPA (com.obaba.calculator), iOS 17 or later. Sign it before installing.",
       "downloadURL": "https://github.com/obaba-samich/calc-vault/releases/download/latest/Calculator.ipa",
-      "size": 1309711
+      "size": 1309220
     }
   ],
   "news": []
